@@ -3,13 +3,16 @@ name: Ticket reminder
 on:
   schedule:
     - cron: "7,37 * * * *"  # every 30 minutes
-  workflow_dispatch:        # the "Run workflow" button
+  workflow_dispatch:
     inputs:
       dry_run:
         description: "Test only, don't ping anyone"
         type: boolean
         default: true
-
+      ping_all:
+        description: "Ping every ticket, ignoring the time rules"
+        type: boolean
+        default: false
 permissions:
   contents: read
 
@@ -23,3 +26,4 @@ jobs:
         env:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
           DRY_RUN: ${{ inputs.dry_run }}
+          PING_ALL: ${{ inputs.ping_all }}
