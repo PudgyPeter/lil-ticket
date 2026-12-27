@@ -124,7 +124,7 @@ def main():
     failed = False
     for channel in tickets:
         try:
-            if not needs_reminder(channel["id"], my_id, time.time()):
+            if os.environ.get("PING_ALL") != "true" and not needs_reminder(channel["id"], my_id, time.time()):
                 continue
             if DRY_RUN:
                 print(f"Would ping in {channel['id']}")
